@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finovator | Vision Board</title>
+
+  <!-- icons & fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS (adjust path as needed) -->
+  <link rel="stylesheet" href="../css/visionboard.css" />
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <img src="c:\html1\images\finovator logo.jpeg" width="100" height="100"alt="logo" />
+        <h2>Finovator</h2>
+        <p>Financial Advisor</p>
+      </div>
+
+      <nav>
+        <ul>
+          <li>
+            <button class="toggle-btn" id="toggleBtn"><i class="fa fa-chevron-left"></i></button>
+          </li>
+          <li><a href="../pages/profile.html" data-label="Profile"><i class="fa fa-user"></i><span> Profile</span></a></li>
+          <li><a href="../pages/investment.html" data-label="Investments"><i class="fa fa-briefcase"></i><span> Investments</span></a></li>
+          <li><a href="../pages/expenses.html" data-label="Expenses"><i class="fa fa-credit-card"></i><span> Expenses</span></a></li>
+          <li><a href="../pages/calculator.html" data-label="Calculator"><i class="fa fa-calculator"></i><span> Calculator</span></a></li>
+          <li class="active"><a href="../pages/visionboard.html" data-label="Vision Board"><i class="fa fa-lightbulb"></i><span> Vision Board</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <header class="header">
+        <h1>Vision Board</h1>
+        <button id="addGoalBtn" class="add-goal-btn"><i class="fa fa-plus"></i> Add Goal</button>
+      </header>
+
+      <!-- Summary Row (optional - matches visual format of Investments) -->
+      <section class="summary-row">
+        <div class="summary-card">
+          <h3>Total Goals</h3>
+          <p id="totalGoals">0</p>
+        </div>
+        <div class="summary-card">
+          <h3>Progress Avg</h3>
+          <p id="avgProgress">0%</p>
+        </div>
+        <div class="summary-card">
+          <h3>Active Goals</h3>
+          <p id="activeGoals">0</p>
+        </div>
+      </section>
+
+      <!-- Goals area (styled to look like the investment boxes/cards) -->
+      <section class="current-goals">
+        <div class="card-header">
+          <i class="fa-solid fa-lightbulb arrow-icon"></i>
+          <h3>My Goals</h3>
+        </div>
+
+        <div id="goalsContainer" class="goals-container">
+          <!-- goal cards rendered here by JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add/Edit Popup -->
+  <div id="goalPopup" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3 id="popupTitle">Add Goal</h3>
+      <form id="goalForm">
+        <input type="hidden" id="editIndex" />
+        <label>Goal Name:</label>
+        <input type="text" id="goalName" placeholder="e.g. Dream House" required />
+
+        <label>Target Amount (₹):</label>
+        <input type="number" id="goalTarget" placeholder="e.g. 500000" required />
+
+        <label>Current Amount (₹):</label>
+        <input type="number" id="goalCurrent" placeholder="e.g. 125000" required />
+
+        <label>Deadline:</label>
+        <input type="date" id="goalDeadline" required />
+
+        <div class="modal-actions">
+          <button id="saveGoalBtn" class="confirm-btn" type="submit">Save</button>
+          <button id="cancelModal" class="cancel-btn" type="button">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal" id="deleteModal" aria-hidden="true">
+    <div class="modal-content">
+      <h3>Delete this goal?</h3>
+      <div class="modal-actions">
+        <button id="cancelDelete" class="white-btn">Cancel</button>
+        <button id="confirmDelete" class="white-btn delete-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS: Toggle + vision board logic (keeps your original logic intact) -->
+  <script>
+    // Sidebar toggle logic (matches Investments behavior)
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const toggleIcon = toggleBtn.querySelector("i");
+
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+      mainContent.classList.toggle("expanded");
+
+      if (sidebar.classList.contains("collapsed")) {
+        toggleIcon.classList.remove("fa-chevron-left");
+        toggleIcon.classList.add("fa-chevron-right");
+      } else {
+        toggleIcon.classList.remove("fa-chevron-right");
+        toggleIcon.classList.add("fa-chevron-left");
+      }
+    });
+
+    // Vision board logic (kept from your provided code)
+    const addGoalBtn = document.getElementById("addGoalBtn");
+    const goalPopup = document.getElementById("goalPopup");
+    const goalForm = document.getElementById("goalForm");
+    const cancelModal = document.getElementById("cancelModal");
+    const goalsContainer = document.getElementById("goalsContainer");
+    const popupTitle = document.getElementById("popupTitle");
+    const editIndex = document.getElementById("editIndex");
+
+    // summary elements
+    const totalGoalsEl = document.getElementById("totalGoals");
+    const avgProgressEl = document.getElementById("avgProgress");
+    const activeGoalsEl = document.getElementById("activeGoals");
+
+    let goals = JSON.parse(localStorage.getItem("goals")) || [];
+    let rowToDeleteIndex = null;
+
+    function openPopup(isEdit = false, index = null) {
+      goalPopup.style.display = "flex";
+      if (isEdit) {
+        popupTitle.textContent = "Edit Goal";
+        const goal = goals[index];
+        document.getElementById("goalName").value = goal.name;
+        document.getElementById("goalTarget").value = goal.target;
+        document.getElementById("goalCurrent").value = goal.current;
+        document.getElementById("goalDeadline").value = goal.deadline;
+        editIndex.value = index;
+      } else {
+        popupTitle.textContent = "Add Goal";
+        goalForm.reset();
+        editIndex.value = "";
+      }
+    }
+
+    function closePopup() {
+      goalPopup.style.display = "none";
+    }
+
+    function saveGoals() {
+      localStorage.setItem("goals", JSON.stringify(goals));
+    }
+
+    function formatRupees(num) {
+      return new Intl.NumberFormat("en-IN").format(num);
+    }
+
+    function updateSummary() {
+      const total = goals.length;
+      let sumProgress = 0;
+      let active = 0;
+      goals.forEach(g => {
+        const progress = g.target ? Math.min((g.current / g.target) * 100, 100) : 0;
+        sumProgress += progress;
+        if (g.current > 0) active++;
+      });
+      totalGoalsEl.textContent = total;
+      avgProgressEl.textContent = total ? (sumProgress / total).toFixed(1) + "%" : "0%";
+      activeGoalsEl.textContent = active;
+    }
+
+    function renderGoals() {
+      goalsContainer.innerHTML = "";
+      goals.forEach((goal, index) => {
+        const progress = Math.min((goal.current / goal.target) * 100, 100).toFixed(1);
+        const div = document.createElement("div");
+        div.className = "goal-card";
+        div.innerHTML = `
+          <div class="goal-row">
+            <div class="goal-info">
+              <h4 class="goal-title">${goal.name}</h4>
+              <div class="goal-meta">
+                <span>Target: ₹${formatRupees(goal.target)}</span>
+                <span>Current: ₹${formatRupees(goal.current)}</span>
+                <span>Deadline: ${goal.deadline}</span>
+              </div>
+            </div>
+            <div class="goal-actions-right">
+              <span class="goal-progress-badge">${progress}%</span>
+              <button class="icon-btn edit" title="Edit" data-index="${index}"><i class="fa fa-pen"></i></button>
+              <button class="icon-btn del" title="Delete" data-index="${index}"><i class="fa fa-trash"></i></button>
+            </div>
+          </div>
+          <div class="goal-progress-bar">
+            <div class="progress-fill" style="width: ${progress}%;"></div>
+          </div>
+        `;
+        goalsContainer.appendChild(div);
+      });
+
+      // attach handlers
+      document.querySelectorAll(".icon-btn.edit").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const idx = e.currentTarget.getAttribute("data-index");
+          openPopup(true, idx);
+        });
+      });
+
+      document.querySelectorAll(".icon-btn.del").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          rowToDeleteIndex = Number(e.currentTarget.getAttribute("data-index"));
+          document.getElementById("deleteModal").style.display = "flex";
+        });
+      });
+
+      updateSummary();
+    }
+
+    goalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("goalName").value.trim();
+      const target = parseFloat(document.getElementById("goalTarget").value) || 0;
+      const current = parseFloat(document.getElementById("goalCurrent").value) || 0;
+      const deadline = document.getElementById("goalDeadline").value;
+
+      const newGoal = { name, target, current, deadline };
+
+      if (editIndex.value !== "") {
+        goals[editIndex.value] = newGoal;
+      } else {
+        goals.push(newGoal);
+      }
+
+      saveGoals();
+      renderGoals();
+      closePopup();
+    });
+
+    // delete modal handlers
+    document.getElementById("cancelDelete").addEventListener("click", () => {
+      document.getElementById("deleteModal").style.display = "none";
+      rowToDeleteIndex = null;
+    });
+
+    document.getElementById("confirmDelete").addEventListener("click", () => {
+      if (rowToDeleteIndex !== null) {
+        goals.splice(rowToDeleteIndex, 1);
+        saveGoals();
+        renderGoals();
+      }
+      document.getElementById("deleteModal").style.display = "none";
+      rowToDeleteIndex = null;
+    });
+
+    addGoalBtn.addEventListener("click", () => openPopup());
+    cancelModal.addEventListener("click", closePopup);
+    document.getElementById("cancelModal").addEventListener("click", closePopup);
+
+    // close modals on backdrop click
+    document.querySelectorAll('.modal').forEach(m => {
+      m.addEventListener('click', (ev) => {
+        if (ev.target === m) m.style.display = 'none';
+      });
+    });
+
+    window.addEventListener("DOMContentLoaded", renderGoals);
+  </script>
+</body>
+</html>

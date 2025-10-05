@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finovator- Investments</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/investment.css">
+  <link rel="icon" type="image/x-icon" href="../images/logo.png">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+      <img src="c:\html1\images\finovator logo.jpeg" width="100" height="100" alt="logo" />
+        <h2>Finovator</h2>
+        <p>Financial Advisor</p>
+      </div>
+      <nav>
+        <ul>
+          <li>
+            <button class="toggle-btn" id="toggleBtn"><i class="fa fa-chevron-left"></i></button>
+          </li>
+          
+          <li><a href="../pages/profile.html" data-label="Profile"><i class="fa fa-user"></i><span> Profile</span></a></li>
+          <li class="active"><a href="../pages/investment.html" data-label="Investments"><i class="fa fa-briefcase"></i><span> Investments</span></a></li>
+          <li><a href="../pages/expenses.html" data-label="Expenses"><i class="fa fa-credit-card"></i><span> Expenses</span></a></li>
+          <li><a href="../pages/calculator.html" data-label="Calculator"><i class="fa fa-calculator"></i><span> Calculator</span></a></li>
+          <li><a href="../pages/visionboard.html" data-label="Vision Board"><i class="fa fa-lightbulb"></i><span> Vision Board</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <header class="header">
+        <h1>Investments</h1>
+      </header>
+
+      <!-- Summary Row -->
+      <section class="summary-row">
+        <div class="summary-card">
+          <h3>Total Portfolio Value</h3>
+          <p>₹0</p>
+        </div>
+        <div class="summary-card">
+          <h3>Average Return</h3>
+          <p>0%</p>
+        </div>
+        <div class="summary-card">
+          <h3>Active Investments</h3>
+          <p>0</p>
+        </div>
+      </section>
+
+      <!-- Current Investments Full Box -->
+      <section class="current-investments">
+        <div class="card-header">
+          <i class="fa-solid fa-arrow-trend-up arrow-icon"></i>
+          <h3>Current Investments</h3>
+        </div>
+        <table class="investment-table" id="investmentTable">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Value</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Initially empty — user-added investments only -->
+          </tbody>
+        </table>
+
+        <button class="add-investment-btn" id="openModal"><i class="fa fa-plus"></i> Add Investment</button>
+      </section>
+
+      <!-- Investment Recommendations -->
+      <section class="recommendations-box">
+        <div class="card-header">
+          <i class="fa-solid fa-lightbulb arrow-icon"></i>
+          <h3>Investment Recommendations</h3>
+        </div>
+
+        <p class="rec-subtitle">Personalized suggestions based on your age and risk profile</p>
+
+        <!-- Growth Stocks -->
+        <a class="recommendation-card" href="growth-stocks.html">
+          <div class="rec-info">
+            <h4>Growth Stocks <span class="risk high">High</span></h4>
+            <p>Invest in high-growth technology and emerging market stocks</p>
+            <span class="expected-return">Expected Return: 12–15%</span>
+          </div>
+          <i class="fa-solid fa-arrow-right-long learn-arrow"></i>
+        </a>
+
+        <!-- ✅ Index Funds (linked to index-fund.html) -->
+        <a class="recommendation-card" href="index-fund.html">
+          <div class="rec-info">
+            <h4>Index Funds <span class="risk medium">Medium</span></h4>
+            <p>Diversified portfolio tracking major market indices</p>
+            <span class="expected-return">Expected Return: 8–10%</span>
+          </div>
+          <i class="fa-solid fa-arrow-right-long learn-arrow"></i>
+        </a>
+
+        <!-- Government Bonds -->
+        <a class="recommendation-card" href="government-bonds.html">
+          <div class="rec-info">
+            <h4>Government Bonds <span class="risk low">Low</span></h4>
+            <p>Stable, government-backed securities for capital preservation</p>
+            <span class="expected-return">Expected Return: 3–5%</span>
+          </div>
+          <i class="fa-solid fa-arrow-right-long learn-arrow"></i>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Investment Modal -->
+  <div class="modal" id="investmentModal">
+    <div class="modal-content">
+      <h3>Add New Investment</h3>
+      <label>Investment Name:</label>
+      <input type="text" id="invName" placeholder="e.g. Reliance" required>
+      <label>Amount (₹):</label>
+      <input type="text" id="invAmount" placeholder="e.g. 50,000" required>
+      <label>Type:</label>
+      <select id="invType">
+        <option value="Stocks">Stocks</option>
+        <option value="Mutual Funds">Mutual Funds</option>
+        <option value="Crypto">Crypto</option>
+        <option value="Bonds">Bonds</option>
+        <option value="ETFs">ETFs</option>
+      </select>
+      <div class="modal-actions">
+        <button id="addInvestmentBtn" class="confirm-btn">Add Investment</button>
+        <button id="cancelModal" class="cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Modal -->
+  <div class="modal" id="deleteModal">
+    <div class="modal-content">
+      <h3>Are you sure you want to delete this investment?</h3>
+      <div class="modal-actions">
+        <button class="white-btn" id="cancelDelete">Cancel</button>
+        <button class="white-btn delete-confirm" id="confirmDelete">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const toggleIcon = toggleBtn.querySelector("i");
+
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+      mainContent.classList.toggle("expanded");
+
+      if (sidebar.classList.contains("collapsed")) {
+        toggleIcon.classList.remove("fa-chevron-left");
+        toggleIcon.classList.add("fa-chevron-right");
+      } else {
+        toggleIcon.classList.remove("fa-chevron-right");
+        toggleIcon.classList.add("fa-chevron-left");
+      }
+    });
+
+    const modal = document.getElementById("investmentModal");
+    const openModal = document.getElementById("openModal");
+    const cancelModal = document.getElementById("cancelModal");
+    const addInvestmentBtn = document.getElementById("addInvestmentBtn");
+    const tableBody = document.getElementById("investmentTable").querySelector("tbody");
+
+    const deleteModal = document.getElementById("deleteModal");
+    const cancelDelete = document.getElementById("cancelDelete");
+    const confirmDelete = document.getElementById("confirmDelete");
+    let rowToDelete = null;
+
+    const totalValueEl = document.querySelector(".summary-card:nth-child(1) p");
+    const avgReturnEl = document.querySelector(".summary-card:nth-child(2) p");
+    const activeCountEl = document.querySelector(".summary-card:nth-child(3) p");
+
+    function formatRupees(num) {
+      return new Intl.NumberFormat("en-IN").format(num);
+    }
+
+    const typeReturns = {
+      "Stocks": 12,
+      "Mutual Funds": 10,
+      "Crypto": 15,
+      "Bonds": 5,
+      "ETFs": 8
+    };
+
+    function updateSummary() {
+      let totalValue = 0;
+      let activeCount = 0;
+      let returnSum = 0;
+
+      tableBody.querySelectorAll("tr").forEach(row => {
+        const amountText = row.cells[1].textContent.replace(/[₹,]/g, "");
+        const amount = parseFloat(amountText) || 0;
+        const status = row.querySelector(".status")?.textContent.trim();
+        const type = row.cells[2]?.textContent.trim() || "";
+
+        if (status === "Active") {
+          totalValue += amount;
+          activeCount++;
+          returnSum += typeReturns[type] ?? 8;
+        }
+      });
+
+      totalValueEl.textContent = "₹" + formatRupees(totalValue);
+      activeCountEl.textContent = activeCount;
+      avgReturnEl.textContent = activeCount > 0 ? (returnSum / activeCount).toFixed(1) + "%" : "0%";
+    }
+
+    openModal.addEventListener("click", () => modal.style.display = "flex");
+    cancelModal.addEventListener("click", () => modal.style.display = "none");
+
+    addInvestmentBtn.addEventListener("click", () => {
+      const name = document.getElementById("invName").value.trim();
+      const amountInput = document.getElementById("invAmount").value.trim();
+      const type = document.getElementById("invType").value;
+
+      if (!name || !amountInput) {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      const cleanAmount = parseFloat(amountInput.replace(/,/g, "")) || 0;
+
+      const newRow = document.createElement("tr");
+      newRow.innerHTML = `
+        <td>${name}</td>
+        <td>₹${formatRupees(cleanAmount)}</td>
+        <td>${type}</td>
+        <td><span class="status pending">Pending</span></td>
+        <td><button class="delete-btn"><i class="fa fa-trash"></i></button></td>
+      `;
+
+      tableBody.appendChild(newRow);
+      newRow.querySelector(".delete-btn").addEventListener("click", () => {
+        rowToDelete = newRow;
+        deleteModal.style.display = "flex";
+      });
+
+      const statusEl = newRow.querySelector(".status");
+      setTimeout(() => {
+        statusEl.textContent = "Active";
+        statusEl.classList.replace("pending", "active");
+        updateSummary();
+      }, 60000);
+
+      document.getElementById("invName").value = "";
+      document.getElementById("invAmount").value = "";
+      document.getElementById("invType").value = "Stocks";
+      modal.style.display = "none";
+      updateSummary();
+    });
+
+    cancelDelete.addEventListener("click", () => {
+      deleteModal.style.display = "none";
+      rowToDelete = null;
+    });
+
+    confirmDelete.addEventListener("click", () => {
+      if (rowToDelete) rowToDelete.remove();
+      deleteModal.style.display = "none";
+      updateSummary();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const stored = JSON.parse(localStorage.getItem("userData"));
+        if (stored?.investments) {
+          const currentInvestment = Number(stored.investments) || 0;
+          if (currentInvestment > 0) {
+            const companies = [
+              "Reliance Industries",
+              "Infosys",
+              "HDFC Bank",
+              "TCS",
+              "ICICI Bank",
+              "Adani Enterprises",
+              "Larsen & Toubro",
+              "Bharti Airtel",
+              "Wipro",
+              "Kotak Mahindra Bank"
+            ];
+
+            const count = currentInvestment > 5000 ? 2 : 1;
+            for (let i = 0; i < count; i++) {
+              const company = companies[Math.floor(Math.random() * companies.length)];
+              const amount = count === 2 ? currentInvestment / 2 : currentInvestment;
+              const types = ["Stocks", "Mutual Funds", "Bonds", "ETFs"];
+              const chosenType = types[Math.floor(Math.random() * types.length)];
+
+              const row = document.createElement("tr");
+              row.innerHTML = `
+                <td>${company}</td>
+                <td>₹${formatRupees(amount)}</td>
+                <td>${chosenType}</td>
+                <td><span class="status active">Active</span></td>
+                <td><button class="delete-btn"><i class="fa fa-trash"></i></button></td>
+              `;
+              tableBody.appendChild(row);
+
+              row.querySelector(".delete-btn").addEventListener("click", () => {
+                rowToDelete = row;
+                deleteModal.style.display = "flex";
+              });
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Could not parse userData:", err);
+      }
+      updateSummary();
+    });
+
+  </script>
+</body>
+</html>

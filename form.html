@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finovator - Enter Details</title>
+  <style>
+    body {
+      background-color: #0D1117;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .form-container {
+      background: #171D26;
+      padding: 30px;
+      border-radius: 10px;
+      width: 380px;
+      max-height: 95vh;
+      overflow-y: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: none;
+      border-radius: 6px;
+      background: #0D1117;
+      color: white;
+    }
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      background: #00FF99;
+      color: #0D1117;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00cc77;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Enter Your Details</h2>
+    <form id="userForm">
+      <!-- Basic Info -->
+      <label>Full Name:</label>
+      <input type="text" id="fullName" required>
+
+      <label>Age:</label>
+      <input type="number" id="age" required>
+
+      <label>Annual Income (₹):</label>
+      <input type="number" id="income" required>
+
+      <label>Current Investments (₹):</label>
+      <input type="number" id="investments" required>
+
+      <button type="submit">Continue</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("userForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      // Collect basic user data
+      const annualIncome = parseFloat(document.getElementById("income").value);
+      const monthlyIncome = annualIncome / 12;
+
+      const data = {
+        name: document.getElementById("fullName").value,
+        age: parseInt(document.getElementById("age").value),
+        income: annualIncome,
+        investments: parseFloat(document.getElementById("investments").value),
+        monthlyIncome: monthlyIncome
+      };
+
+      // Save full data object
+      localStorage.setItem("userData", JSON.stringify(data));
+
+      // Save monthly income separately (easy access for expenses page)
+      localStorage.setItem("monthlyIncome", monthlyIncome.toFixed(2));
+
+      // Redirect to profile page
+      window.location.href = "profile.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Dashboard</title>
+  <link rel="stylesheet" href="../css/profile.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+        <img src="c:\html1\images\finovator logo.jpeg" width="100" height="100" alt="logo" />
+        <h2>Finovator</h2>
+        <p>Financial Advisor</p>
+      </div>
+      <nav>
+        <ul>
+          <li>
+            <button class="toggle-btn" id="toggleBtn">
+              <i class="fa fa-chevron-left"></i>
+            </button>
+          </li>
+
+          <li class="active">
+            <a href="#" data-label="Profile"
+              ><i class="fa fa-user"></i><span> Profile</span></a
+            >
+          </li>
+          <li>
+            <a href="../pages/investment.html" data-label="Investments"
+              ><i class="fa fa-briefcase"></i><span> Investments</span></a
+            >
+          </li>
+          <li>
+            <a href="../pages/expenses.html" data-label="Expenses"
+              ><i class="fa fa-wallet"></i><span> Expenses</span></a
+            >
+          </li>
+          <li>
+            <a href="../pages/calculator.html" data-label="Calculator"
+              ><i class="fa fa-calculator"></i><span> Calculator</span></a
+            >
+          </li>
+          <li>
+            <a href="../pages/visionboard.html" data-label="Vision Board"
+              ><i class="fa fa-lightbulb"></i><span> Vision Board</span></a
+            >
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content" id="main">
+      <header class="header">
+        <h1>Financial Dashboard</h1>
+      </header>
+
+      <h2 class="section-title">Profile</h2>
+
+      <div class="grid">
+        <!-- Personal Information -->
+        <div class="card tall">
+          <h3><i class="fas fa-user"></i> Personal Information</h3>
+
+          <div class="info-field">
+            <label>Full Name</label>
+            <div class="info-value" id="pName"></div>
+          </div>
+
+          <div class="info-field">
+            <label>Age</label>
+            <div class="info-value"><span id="pAge"></span> years</div>
+          </div>
+
+          <div class="info-field">
+            <label>Annual Income</label>
+            <div class="info-value">₹<span id="pIncome"></span></div>
+          </div>
+
+          <div class="info-field">
+            <label>Current Investments</label>
+            <div class="info-value">₹<span id="pInvestments"></span></div>
+          </div>
+        </div>
+
+        <!-- Risk Profile -->
+        <div class="card tall">
+          <h3><i class="fas fa-chart-pie"></i> Risk Profile</h3>
+
+          <div class="risk-label" id="riskLabel"></div>
+          <p class="subtext">Risk Appetite</p>
+          <span class="tag">Auto-calculated based on age</span>
+
+          <div class="info-field">
+            <label>Growth Investments</label>
+            <div class="info-value"><span id="growth"></span>%</div>
+          </div>
+
+          <div class="info-field">
+            <label>Balanced Investments</label>
+            <div class="info-value"><span id="balanced"></span>%</div>
+          </div>
+
+          <div class="info-field">
+            <label>Safe Investments</label>
+            <div class="info-value"><span id="safe"></span>%</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ✅ Floating Account Circle (Top-Right Corner) -->
+  <div class="account-container">
+    <div id="accountCircle" class="account-circle"></div>
+
+    <div id="logoutMenu" class="logout-menu">
+      <div class="user-name" id="userFullName"></div>
+      <button id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Get stored user data
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    if (!userData) window.location.href = "form.html";
+
+    // Fill profile info
+    document.getElementById("pName").textContent = userData.name;
+    document.getElementById("pAge").textContent = userData.age;
+    document.getElementById("pIncome").textContent = userData.income.toLocaleString('en-IN');
+    document.getElementById("pInvestments").textContent = userData.investments.toLocaleString('en-IN');
+
+    // Risk logic
+    let risk = "Medium", growth = 40, balanced = 40, safe = 20;
+    if (userData.age < 30) { risk = "High"; growth = 70; balanced = 20; safe = 10; }
+    else if (userData.age < 50) { risk = "Medium"; growth = 50; balanced = 30; safe = 20; }
+    else { risk = "Low"; growth = 30; balanced = 30; safe = 40; }
+
+    const riskLabel = document.getElementById("riskLabel");
+    riskLabel.textContent = risk;
+    riskLabel.classList.add(risk.toLowerCase());
+    document.getElementById("growth").textContent = growth;
+    document.getElementById("balanced").textContent = balanced;
+    document.getElementById("safe").textContent = safe;
+
+    // Sidebar toggle
+    const toggleBtn = document.getElementById("toggleBtn");
+    const sidebar = document.getElementById("sidebar");
+    const main = document.getElementById("main");
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+      main.classList.toggle("expanded");
+      toggleBtn.innerHTML = sidebar.classList.contains("collapsed")
+        ? '<i class="fa fa-chevron-right"></i>'
+        : '<i class="fa fa-chevron-left"></i>';
+    });
+
+    // ✅ Account initials and dropdown
+    const accCircle = document.getElementById("accountCircle");
+    const logoutMenu = document.getElementById("logoutMenu");
+    const userFullName = document.getElementById("userFullName");
+
+    // Set user name and initials
+    userFullName.textContent = userData.name;
+    const names = userData.name.trim().split(" ");
+    const initials = (names[0][0] + (names.length > 1 ? names[names.length - 1][0] : "")).toUpperCase();
+    accCircle.textContent = initials;
+
+    accCircle.addEventListener("click", () => {
+      logoutMenu.classList.toggle("show");
+    });
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.clear();
+      window.location.href = "form.html";
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".account-container")) logoutMenu.classList.remove("show");
+    });
+  </script>
+</body>
+</html>

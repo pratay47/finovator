@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Finovator - Government Bonds</title>
+  <link rel="stylesheet" href="../css/government-bonds.css">
+  <link rel="icon" type="image/x-icon" href="../images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1>🏦 Government Bond Recommendations</h1>
+    <a href="investment.html" class="back-btn">
+      <i class="fa fa-arrow-left"></i> Back
+    </a>
+  </header>
+
+  <!-- Age Input Section -->
+  <section class="age-input">
+    <label for="age">Enter your age (20–70):</label>
+    <input type="number" id="age" placeholder="e.g. 30" min="20" max="70">
+    <button id="showBondsBtn">Show Recommendations</button>
+    <p id="error" class="error"></p>
+  </section>
+
+  <!-- Results Section -->
+  <section class="bond-results" id="resultsSection" style="display:none;">
+    <h2>Recommended Government Bonds</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Bond Name</th>
+          <th>Reasoning</th>
+        </tr>
+      </thead>
+      <tbody id="bondTableBody"></tbody>
+    </table>
+  </section>
+
+  <script>
+    const bonds = [
+      ["10-year Central Government Securities (C Govt G-Secs)", 
+       "Provides stable long-term returns; suitable for young investors seeking growth with moderate risk."],
+      ["2.5-year Central Government Securities", 
+       "Shorter duration helps balance volatility and returns for young investors."],
+
+      ["3-year Central Government Securities", 
+       "Ideal for investors starting to prefer slightly safer, medium-term government instruments."],
+      ["2-year Central Government Securities", 
+       "Provides predictable short-term stability with minimal interest rate risk."],
+
+      ["State Development Loans (SDLs) — medium / long tenors", 
+       "Offer higher yields backed by state governments; good for middle-aged investors looking for safety plus returns."],
+      ["Central Govt Long-term Bonds (15–30-yr)", 
+       "Stable and suitable for long-term income planning and capital preservation."],
+
+      ["Treasury Bills / Short-term Bills (3-month, 6-month)", 
+       "Very low-risk short-term instruments — ideal for capital protection and liquidity."],
+      ["Central Govt Ultra-short notes / 1-year G-Sec", 
+       "Balances liquidity and slightly better yield than T-Bills; great for near-term goals."],
+
+      ["Central Govt “Floater” bonds or floating rate instruments", 
+       "Good hedge against inflation; adjusts returns with changing interest rates."],
+      ["STRIPS (zero-coupon G-Secs or SDLs)", 
+       "Zero-coupon bonds for investors nearing retirement; offer predictable maturity values."]
+    ];
+
+    const bondMapping = {
+      "20-30": bonds.slice(0, 2),
+      "31-40": bonds.slice(2, 4),
+      "41-50": bonds.slice(4, 6),
+      "51-60": bonds.slice(6, 8),
+      "61-70": bonds.slice(8, 10)
+    };
+
+    function getAgeGroup(age) {
+      if (age >= 20 && age <= 30) return "20-30";
+      if (age >= 31 && age <= 40) return "31-40";
+      if (age >= 41 && age <= 50) return "41-50";
+      if (age >= 51 && age <= 60) return "51-60";
+      if (age >= 61 && age <= 70) return "61-70";
+      return null;
+    }
+
+    window.addEventListener('load', () => {
+      document.getElementById('age').value = '';
+      document.getElementById('bondTableBody').innerHTML = '';
+      document.getElementById('resultsSection').style.display = 'none';
+      document.getElementById('error').textContent = '';
+    });
+
+    document.getElementById("showBondsBtn").addEventListener("click", () => {
+      const age = parseInt(document.getElementById("age").value);
+      const errorEl = document.getElementById("error");
+      const resultsSection = document.getElementById("resultsSection");
+      const tableBody = document.getElementById("bondTableBody");
+      tableBody.innerHTML = "";
+
+      const ageGroup = getAgeGroup(age);
+      if (!ageGroup) {
+        errorEl.textContent = "❌ Please enter an age between 20 and 70.";
+        resultsSection.style.display = "none";
+        return;
+      }
+
+      errorEl.textContent = "";
+      const selectedBonds = bondMapping[ageGroup];
+
+      selectedBonds.forEach(([bond, reason]) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${bond}</td><td>${reason}</td>`;
+        tableBody.appendChild(row);
+      });
+
+      resultsSection.style.display = "block";
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

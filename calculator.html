@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finovator - Compound Interest Calculator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/calculator.css">
+  <link rel="icon" type="image/x-icon" href="../images/logo.png">
+</head>
+
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="logo">
+      <img src="c:\html1\images\finovator logo.jpeg" width="100" height="100" alt="logo" />
+        <h2>Finovator</h2>
+        <p>Financial Advisor</p>
+      </div>
+      <nav>
+        <ul>
+          
+          <li><a href="../pages/profile.html" data-label="Profile"><i class="fa fa-user"></i><span> Profile</span></a></li>
+          <li><a href="../pages/investment.html" data-label="Investments"><i class="fa fa-briefcase"></i><span> Investments</span></a></li>
+          <li><a href="../pages/expenses.html" data-label="Expenses"><i class="fa fa-credit-card"></i><span> Expenses</span></a></li>
+          
+          <li class="active"><a href="../pages/calculator.html" data-label="Calculator"><i class="fa fa-calculator"></i><span> Calculator</span></a></li>
+          <li><a href="../pages/visionboard.html" data-label="Vision Board"><i class="fa fa-lightbulb"></i><span> Vision Board</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="header">
+        <h1>Compound Interest Calculator</h1>
+      </header>
+
+      <div class="calculator-container">
+        <!-- Investment Parameters -->
+        <div class="investment-parameters card">
+          <h2><i class="fa fa-chart-line"></i> Investment Parameters</h2>
+          <label>Principal Amount (₹)</label>
+          <input type="number" id="principal" placeholder="Enter amount" value="1000">
+
+          <label>Annual Interest Rate (%)</label>
+          <input type="number" id="rate" placeholder="Enter interest rate" value="12">
+
+          <label>Time Period (Years)</label>
+          <input type="number" id="time" placeholder="Enter time in years" value="15">
+
+          <label>Compounding Frequency</label>
+          <select id="frequency">
+            <option value="12">Monthly</option>
+            <option value="2">Semi-Annually</option>
+            <option value="1">Annually</option>
+            <option value="365">Daily</option>
+          </select>
+
+          <h3 class="quick-title">Quick Scenarios</h3>
+          <div class="quick-buttons">
+            <button onclick="setScenario(5000,8,5)">Conservative</button>
+            <button onclick="setScenario(10000,10,10)">Aggressive</button>
+            <button onclick="setScenario(25000,7,20)">Retirement</button>
+            <button onclick="setScenario(1000,12,15)">High Growth</button>
+          </div>
+
+          <button class="calculate-btn" onclick="calculate()">Calculate</button>
+        </div>
+
+        <!-- Calculation Results -->
+        <div class="calculation-results card">
+          <h2><i class="fa fa-arrow-trend-up"></i> Calculation Results</h2>
+
+          <div class="result-box">
+            <h1 id="finalAmount">₹0</h1>
+            <p>Final Amount</p>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-item">
+              <h3 id="interestEarned">₹0</h3>
+              <p>Interest Earned</p>
+            </div>
+            <div class="result-item">
+              <h3 id="totalReturn">0%</h3>
+              <p>Total Return</p>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <h3>Investment Breakdown</h3>
+            <p>Initial Principal: <span id="initialPrincipal">₹0</span></p>
+            <p>Interest Earned: <span id="interestBreakdown">₹0</span></p>
+            <p>Total Amount: <span id="totalBreakdown">₹0</span></p>
+          </div>
+
+          <div class="insight">
+            <i class="fa fa-lightbulb"></i>
+            <p id="insightText">Your investment insight will appear here.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function calculate() {
+      const principal = parseFloat(document.getElementById('principal').value);
+      const rate = parseFloat(document.getElementById('rate').value) / 100;
+      const time = parseFloat(document.getElementById('time').value);
+      const n = parseFloat(document.getElementById('frequency').value);
+
+      if (isNaN(principal) || isNaN(rate) || isNaN(time)) {
+        alert('Please enter valid numbers.');
+        return;
+      }
+
+      const finalAmount = principal * Math.pow((1 + rate / n), n * time);
+      const interest = finalAmount - principal;
+      const totalReturn = ((interest / principal) * 100).toFixed(2);
+
+      document.getElementById('finalAmount').textContent = `₹${finalAmount.toFixed(2)}`;
+      document.getElementById('interestEarned').textContent = `₹${interest.toFixed(2)}`;
+      document.getElementById('totalReturn').textContent = `${totalReturn}%`;
+      document.getElementById('initialPrincipal').textContent = `₹${principal}`;
+      document.getElementById('interestBreakdown').textContent = `₹${interest.toFixed(2)}`;
+      document.getElementById('totalBreakdown').textContent = `₹${finalAmount.toFixed(2)}`;
+
+      const simpleInterest = principal * rate * time;
+      const compoundingGain = (interest - simpleInterest).toFixed(2);
+      document.getElementById('insightText').innerHTML =
+        `Your money will grow by <strong>${totalReturn}%</strong> over ${time} years. 
+         The power of compounding adds <strong>₹${compoundingGain}</strong> extra compared to simple interest.`;
+    }
+
+    function setScenario(p, r, t) {
+      document.getElementById('principal').value = p;
+      document.getElementById('rate').value = r;
+      document.getElementById('time').value = t;
+      calculate();
+    }
+
+    window.onload = calculate;
+  </script>
+</body>
+</html>

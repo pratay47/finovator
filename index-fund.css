@@ -1,0 +1,142 @@
+:root {
+  --bg-color: #0f1117;
+  --card-bg: #1a1d26;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b3c1;
+  --accent: #00e676;
+  --error: #ff5252;
+  --border: #2b2f3b;
+  --hover: #00c868;
+  --transition: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.back-btn {
+  color: #000;
+  background: var(--accent);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background var(--transition);
+}
+
+.back-btn:hover {
+  background: var(--hover);
+}
+
+/* Input Section */
+.age-input {
+  background: var(--card-bg);
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.age-input label {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.age-input input {
+  padding: 0.5rem;
+  width: 120px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #12141c;
+  color: var(--text-primary);
+  text-align: center;
+  outline: none;
+}
+
+.age-input button {
+  background: var(--accent);
+  color: #000;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.age-input button:hover {
+  background: var(--hover);
+}
+
+/* Result Box */
+.result-box {
+  background: var(--card-bg);
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 5px solid var(--accent);
+}
+
+.result-box h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+}
+
+.result-box p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .age-input {
+    flex-direction: column;
+  }
+
+  .result-box {
+    margin: 1rem;
+  }
+}

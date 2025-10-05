@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finovator - Index Fund Recommendations</title>
+  <link rel="stylesheet" href="../css/index-fund.css">
+  <link rel="icon" type="image/x-icon" href="../images/logo.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <h1>📊 Index Fund Recommendations</h1>
+    <a href="investment.html" class="back-btn"><i class="fa fa-arrow-left"></i> Back</a>
+  </header>
+
+  <main class="content">
+    <section class="age-input">
+      <label for="ageInput">Enter your age (20–70):</label>
+      <input type="number" id="ageInput" placeholder="e.g. 35" min="20" max="70">
+      <button id="getRecommendation">Show Recommendation</button>
+    </section>
+
+    <section id="resultBox" class="result-box hidden">
+      <h2>Your Recommended Index Fund</h2>
+      <p id="recommendationText"></p>
+    </section>
+  </main>
+
+  <script>
+    const funds = [
+      "Motilal Oswal Nifty India Defence ETF — highest risk. Strong returns, concentrated sector, new, exposed to defence order cycles.",
+      "Motilal Oswal Nifty India Defence Index Fund (Regular Plan) — very high, similar sector.",
+      "Groww Nifty India Defence ETF — moderate to high risk.",
+      "Other defence sector passive/index funds (e.g. Groww defence FoF, Aditya Birla defence etc.) — also high but maybe a notch less volatile depending on expense ratio / tracking error.",
+      "Mirae Asset Nifty 100 Low Volatility 30 ETF — least volatile among recent strong funds because of its low-volatility design."
+    ];
+
+    document.getElementById("getRecommendation").addEventListener("click", () => {
+      const age = parseInt(document.getElementById("ageInput").value);
+      const resultBox = document.getElementById("resultBox");
+      const recommendationText = document.getElementById("recommendationText");
+
+      if (isNaN(age) || age < 20 || age > 70) {
+        recommendationText.textContent = "❌ Please enter a valid age between 20 and 70.";
+        resultBox.classList.remove("hidden");
+        return;
+      }
+
+      let fund = "";
+      let group = "";
+
+      if (age >= 20 && age <= 30) { fund = funds[0]; group = "20–30"; }
+      else if (age >= 31 && age <= 40) { fund = funds[1]; group = "31–40"; }
+      else if (age >= 41 && age <= 50) { fund = funds[2]; group = "41–50"; }
+      else if (age >= 51 && age <= 60) { fund = funds[3]; group = "51–60"; }
+      else if (age >= 61 && age <= 70) { fund = funds[4]; group = "61–70"; }
+
+      recommendationText.innerHTML = `
+        <strong>Age Group:</strong> ${group}<br>
+        <strong>Recommended Fund:</strong> ${fund}
+      `;
+
+      resultBox.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
